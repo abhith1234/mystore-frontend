@@ -1,0 +1,99 @@
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class CartService {
+  url = 'http://localhost:8080/cart/';
+  constructor(private http: HttpClient) { }
+
+  getCart() {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        Authorization: sessionStorage.token
+      })
+    };
+    return this.http.get(this.url + 'user/' + sessionStorage.userId, httpOptions);
+  }
+
+  createOrder(address: string) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        Authorization: sessionStorage.token
+      })
+    };
+    const body = {
+      // tslint:disable-next-line:no-construct
+      userId: new Number(sessionStorage.userId),
+      address
+    };
+    return this.http.post('http://localhost:8080/orders/checkout', body, httpOptions);
+  }
+
+  addToCart(productId: number, quantity: number) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        Authorization: sessionStorage.token
+      })
+    };
+
+    const body = {
+      productId,
+      quantity
+    };
+
+    return this.http.post(this.url + 'user/' + sessionStorage.userId + '/add-item', body, httpOptions);
+  }
+
+  updateCartItem(cartItemId: number, quantity: number) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        Authorization: sessionStorage.token
+      })
+    };
+
+    const body = {
+      cartItemId,
+      quantity
+    };
+
+    return this.http.put(this.url + 'user/' + sessionStorage.userId + '/item', body, httpOptions);
+  }
+
+
+  deleteCartItem(cartItemId: number) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        Authorization: sessionStorage.token
+      })
+    };
+
+    return this.http.delete(this.url + 'user/' + sessionStorage.userId + '/item/' + cartItemId, httpOptions);
+  }
+
+  deleteCart(cartId: number) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        Authorization: sessionStorage.token
+      })
+    };
+
+    return this.http.delete(this.url + '/' + cartId, httpOptions);
+  }
+
+  initialPayment(orderId: number) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        Authorization: sessionStorage.token,
+        'Content-Type': 'application/json'
+      }),
+      responseType: 'text' as 'json'
+    };
+    const body = {
+      orderId,
+      callbackUrl: 'http://localhost:4200/home/order/history?session_id={CHECKOUT_SESSION_ID}'
+    };
+    return this.http.post('http://localhost:8082/payments', body, httpOptions);
+  }
+}

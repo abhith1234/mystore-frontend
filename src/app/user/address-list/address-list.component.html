@@ -1,0 +1,29 @@
+<div class="container">
+    <h3 class="title">Addresses</h3>
+    <button (click)="onAdd()" class="btn btn-primary" style="margin: 30px;">Add Address</button>
+    <table class="table table-striped table-hover table-bordered">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Address</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+        <tbody>
+            <tr *ngFor="let address of addresses;let i=index">
+                <td>{{i+1}}</td>
+                <td>{{address.street}}, {{address.city}}, {{address.state}}, {{address.country}},
+                    {{address.zipCode}}</td>
+                <td>
+                    <button (click)="onEdit(address)" class="btn btn-primary">Edit</button>
+                    <button (click)="onDelete(address)" class="btn btn-outline-primary"
+                        style="margin-left: 20px;">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</tbody>
+</table>
+</div>

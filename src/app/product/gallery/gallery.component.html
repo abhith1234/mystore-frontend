@@ -1,0 +1,87 @@
+<!-- <label for="">search</label>
+<div class="row" style="margin-top: 30px;">
+  <div class="col-md-6">
+    <div class="form-group">
+      <input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search">
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="form-group">
+      <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+    </div>
+  </div>
+</div> -->
+
+
+<hr>
+<h3 class="title">Filter</h3>
+<div class="row">
+  <div class="col-md-4">
+    <div class="form-group">
+      <label for="">Search</label>
+      <!-- <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button> -->
+
+      <input class="form-control " (change)="loadProducts()" [(ngModel)]="text" type="search"
+        placeholder="Press Enter after search text" aria-label="Search">
+      <!-- <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button> -->
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="form-group">
+      <label for="">Category</label>
+      <select [(ngModel)]="category" (change)="loadProducts()" class="form-control">
+        <option value="">All</option>
+        <option [value]="category.title" *ngFor="let category of categories">{{category.title}}</option>
+        <!-- <option value="">Other</option> -->
+      </select>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="form-group">
+      <label for="">Brand</label>
+      <select [(ngModel)]="brand" (change)="loadProducts()" class="form-control">
+        <option value="">All</option>
+        <option [value]="brand.title" *ngFor="let brand of brands">{{brand.title}}</option>
+        <!-- <option value="">Other</option> -->
+      </select>
+    </div>
+  </div>
+</div>
+
+
+<div *ngIf="products.length==0" class="row">
+  <h2 class="title">There are no products matching this criteria</h2>
+</div>
+<h3 *ngIf="products.length!=0 " class="title">Products</h3><br>
+<div *ngIf="products.length!=0" class="row">
+
+  <div *ngFor="let product of products" class="card" style="width: 16rem;margin: 10px;">
+    <!-- <img src="{{s3Url}}{{product.imageUrl}}" height="200px" width="200px" class="card-img-top" alt="..."> -->
+    <div class="card-body">
+      <h5 class="card-title">{{product.title}}</h5>
+      <p class="card-text">{{product.description}}</p>
+      <strong>
+        <p class="card-text">₹ {{product.price}}</p>
+      </strong>
+      <a (click)="onAddToCart(product.id,product.price)" class="btn btn-primary">Add to cart</a>
+    </div>
+  </div>
+</div>
+
+<!-- 
+<div *ngIf="products.length==0 && isFilter==1" class="row">
+  <h2  class="title">There are no products matching this criteria</h2>
+</div>
+<h3 *ngIf="products.length!=0" class="title">Products</h3><br>
+<div *ngIf="products.length!=0" class="row" >
+  
+  <div *ngFor="let product of products" class="card" style="width: 16rem;margin: 10px;">
+    <img src="http://localhost:4100/product/image/{{product.imagefile}}" height="200px" width="200px" class="card-img-top" alt="...">
+    <div class="card-body">
+      <h5 class="card-title">{{product.title}}</h5>
+      <p class="card-text">{{product.description}}</p>
+      <strong><p class="card-text">₹ {{product.price}}</p></strong>
+      <a routerLink="" class="btn btn-primary">Add to cart</a>
+    </div>
+  </div>
+</div> -->
