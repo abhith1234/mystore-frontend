@@ -6,13 +6,13 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class ProductService {
-  url = 'http://localhost:8080';
+  url = '/api/store';
   constructor(private http: HttpClient) { }
 
   getProducts(categoryId: number, brandId: number) {
     const httpOptions = {
       headers: new HttpHeaders({
-        token: sessionStorage.token
+        token: sessionStorage.getItem('token') || ''
       })
     };
     // console.log(`category:${categoryId} and brand:${brandId}`)
@@ -30,7 +30,7 @@ export class ProductService {
   getSearchedProducts(text: string, category = '', brand = '') {
     const httpOptions = {
       headers: new HttpHeaders({
-        Authorization: sessionStorage.token
+        Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
       })
     };
     const body = {
@@ -50,21 +50,21 @@ export class ProductService {
   getCategories() {
     const httpOptions = {
       headers: new HttpHeaders({
-        Authorization: sessionStorage.token
+        Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
       })
     };
 
     // console.log(sessionStorage['token'])
-    return this.http.get('http://localhost:8080/category', httpOptions);
+    return this.http.get(this.url + '/category', httpOptions);
   }
 
   getBrands() {
     const httpOptions = {
       headers: new HttpHeaders({
-        Authorization: sessionStorage.token
+        Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
       })
     };
 
-    return this.http.get('http://localhost:8080/brand', httpOptions);
+    return this.http.get(this.url + '/brand', httpOptions);
   }
 }

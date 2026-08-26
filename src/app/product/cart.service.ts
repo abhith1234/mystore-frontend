@@ -5,13 +5,13 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class CartService {
-  url = 'http://localhost:8080/cart/';
+  url = '/api/store/cart/';
   constructor(private http: HttpClient) { }
 
   getCart() {
     const httpOptions = {
       headers: new HttpHeaders({
-        Authorization: sessionStorage.token
+        Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
       })
     };
     return this.http.get(this.url + 'user/' + sessionStorage.userId, httpOptions);
@@ -20,7 +20,7 @@ export class CartService {
   createOrder(address: string) {
     const httpOptions = {
       headers: new HttpHeaders({
-        Authorization: sessionStorage.token
+        Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
       })
     };
     const body = {
@@ -28,13 +28,13 @@ export class CartService {
       userId: new Number(sessionStorage.userId),
       address
     };
-    return this.http.post('http://localhost:8080/orders/checkout', body, httpOptions);
+    return this.http.post('/api/store/orders/checkout', body, httpOptions);
   }
 
   addToCart(productId: number, quantity: number) {
     const httpOptions = {
       headers: new HttpHeaders({
-        Authorization: sessionStorage.token
+        Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
       })
     };
 
@@ -49,7 +49,7 @@ export class CartService {
   updateCartItem(cartItemId: number, quantity: number) {
     const httpOptions = {
       headers: new HttpHeaders({
-        Authorization: sessionStorage.token
+        Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
       })
     };
 
@@ -65,7 +65,7 @@ export class CartService {
   deleteCartItem(cartItemId: number) {
     const httpOptions = {
       headers: new HttpHeaders({
-        Authorization: sessionStorage.token
+        Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
       })
     };
 
@@ -75,7 +75,7 @@ export class CartService {
   deleteCart(cartId: number) {
     const httpOptions = {
       headers: new HttpHeaders({
-        Authorization: sessionStorage.token
+        Authorization: sessionStorage.getItem('token') || ''
       })
     };
 
@@ -85,7 +85,7 @@ export class CartService {
   initialPayment(orderId: number) {
     const httpOptions = {
       headers: new HttpHeaders({
-        Authorization: sessionStorage.token,
+        Authorization: 'Bearer ' + (sessionStorage.getItem('token') || ''),
         'Content-Type': 'application/json'
       }),
       responseType: 'text' as 'json'
@@ -94,6 +94,6 @@ export class CartService {
       orderId,
       callbackUrl: 'http://localhost:4200/home/order/history?session_id={CHECKOUT_SESSION_ID}'
     };
-    return this.http.post('http://localhost:8082/payments', body, httpOptions);
+    return this.http.post('/api/payment/payments', body, httpOptions);
   }
 }

@@ -36,7 +36,7 @@ export class SignupComponent implements OnInit {
     else {
       this.service.userSignup(this.name, this.email, this.password)
         .subscribe(response => {
-
+          this.router.navigate(['/auth/signin']);
           this.toastr.success('Signup Successfull');
         },
           error => {

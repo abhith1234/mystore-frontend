@@ -35,6 +35,7 @@ export class SigninComponent implements OnInit {
           });
           this.toastr.success('Welcome to Mystore');
           this.router.navigate(['/home']);
+          this.service.nextLoggedInValue(true);
 
         }, error => {
           this.toastr.error('Signin Failed');
@@ -46,7 +47,7 @@ export class SigninComponent implements OnInit {
 
   onSignup() {
     // console.log('in signup function')
-    this.router.navigate(['/signup']);
+    this.router.navigate(['/auth/signup']);
   }
 
 }

@@ -46,7 +46,9 @@
               <li>
                 <hr class="dropdown-divider">
               </li>
-              <li><a class="dropdown-item" (click)="onLogout()">Logout</a></li>
+              <li *ngIf="!isLoggedIn"><a class="dropdown-item" (click)="onLogout()">Login</a></li>
+              <li *ngIf="isLoggedIn"><a class="dropdown-item" (click)="onLogout()">Logout</a></li>
+              <li *ngIf="!isLoggedIn"><a class="dropdown-item" (click)="onSignUp()">Sign up</a></li>
             </ul>
           </li>
           <!-- <button (click)="onLogout()" class="btn btn-primary" style="margin-left: 600px;"> logout </button> -->

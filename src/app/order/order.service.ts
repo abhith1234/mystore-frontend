@@ -5,13 +5,13 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class OrderService {
-  url = 'http://localhost:8080/orders/';
+  url = '/api/store/orders/';
   constructor(private http: HttpClient) { }
 
   getAllOrders() {
     const httpOptions = {
       headers: new HttpHeaders({
-        Authorization: sessionStorage.token
+        Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
       })
     };
     return this.http.get(this.url + 'user/' + sessionStorage.getItem('userId'), httpOptions);
@@ -20,7 +20,7 @@ export class OrderService {
   createOrder(address: string) {
     const httpOptions = {
       headers: new HttpHeaders({
-        Authorization: sessionStorage.token
+        Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
       })
     };
     const body = {
@@ -33,9 +33,27 @@ export class OrderService {
   cancelOrder(orderId: string) {
     const httpOptions = {
       headers: new HttpHeaders({
-        Authorization: sessionStorage.token
+        Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
       })
     };
     return this.http.delete(this.url + orderId, httpOptions);
+  }
+
+  verifyPayment(sessionId: string) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
+      })
+    };
+    return this.http.get('/api/payment/payments/verify?session_id=' + sessionId, httpOptions);
+  }
+
+  cancelOrder(orderItemId) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
+      })
+    };
+    return this.http.post(this.url + '/items/' + orderItemId + '/cancel-payment', httpOptions);
   }
 }

@@ -7,12 +7,12 @@ import { Injectable } from '@angular/core';
 export class UserService {
 
   constructor(private http: HttpClient) { }
-  url = 'http://localhost:8081/user';
+  url = '/api/auth/user';
 
   getUserAddresses() {
     const httpOptions = {
       headers: {
-        Authorization: sessionStorage.token
+        Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
       }
     };
     return this.http.get(`${this.url}/addresses`, httpOptions);
@@ -21,7 +21,7 @@ export class UserService {
   addAddress(street: string, city: string, state: string, country: string, zipCode: string) {
     const httpOptions = {
       headers: {
-        Authorization: sessionStorage.token
+        Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
       }
     };
     const body = {
@@ -37,7 +37,7 @@ export class UserService {
   updateAddress(street: string, city: string, state: string, country: string, zipCode: string, id: number) {
     const httpOptions = {
       headers: {
-        Authorization: sessionStorage.token
+        Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
       }
     };
     const body = {
@@ -54,7 +54,7 @@ export class UserService {
   deleteAddress(addressId: number) {
     const httpOptions = {
       headers: {
-        Authorization: sessionStorage.token
+        Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
       }
     };
     return this.http.delete(`${this.url}/addresses/${addressId}`, httpOptions);
