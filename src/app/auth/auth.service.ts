@@ -1,12 +1,18 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Subject, Subscription } from 'rxjs';
+import { environment } from 'src/environments/environment';
+
+export interface SigninResponse {
+  tokenValue: string;
+  userId: number | string;
+}
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  url = '/api/auth';
+  url = environment.apiBaseUrl + '/api/auth';
   private loggedIn$ = new Subject<any>();
   constructor(private http: HttpClient) { }
 
@@ -34,7 +40,7 @@ export class AuthService {
       email,
       password
     };
-    return this.http.post(this.url + '/login', body);
+    return this.http.post<SigninResponse>(this.url + '/login', body);
   }
 
   validate() {
@@ -44,7 +50,7 @@ export class AuthService {
       })
     };
 
-    return this.http.post('http://localhost:8081' + '/validate', {}, httpOptions);
+    return this.http.post(this.url + '/validate', {}, httpOptions);
   }
 }
 

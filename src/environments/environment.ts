@@ -4,6 +4,7 @@
 
 export const environment = {
   production: false,
+  apiBaseUrl: '',
   s3BaseUrl: 'https://mystore-ecommerce-835701580463-ap-south-1-an.s3.ap-south-1.amazonaws.com/'
 };
 

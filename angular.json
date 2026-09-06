@@ -43,7 +43,6 @@
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
-              "extractCss": true,
               "namedChunks": false,
               "extractLicenses": true,
               "vendorChunk": false,
@@ -66,12 +65,12 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "mystore:build",
+            "buildTarget": "mystore:build",
             "proxyConfig": "proxy.conf.json"
           },
           "configurations": {
             "production": {
-              "browserTarget": "mystore:build:production"
+              "buildTarget": "mystore:build:production"
             }
           }
         },
@@ -124,6 +123,5 @@
           }
         }
       }
-    }},
-  "defaultProject": "mystore"
+    }}
 }

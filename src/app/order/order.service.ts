@@ -1,11 +1,12 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class OrderService {
-  url = '/api/store/orders/';
+  url = environment.apiBaseUrl + '/api/store/orders/';
   constructor(private http: HttpClient) { }
 
   getAllOrders() {
@@ -45,10 +46,10 @@ export class OrderService {
         Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
       })
     };
-    return this.http.get('/api/payment/payments/verify?session_id=' + sessionId, httpOptions);
+    return this.http.get(environment.apiBaseUrl + '/api/payment/payments/verify?session_id=' + sessionId, httpOptions);
   }
 
-  cancelOrder(orderItemId) {
+  cancelOrderItem(orderItemId: number) {
     const httpOptions = {
       headers: new HttpHeaders({
         Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')

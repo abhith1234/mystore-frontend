@@ -1,15 +1,17 @@
 
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductService {
-  url = '/api/store';
+  url = environment.apiBaseUrl + '/api/store';
   constructor(private http: HttpClient) { }
 
-  getProducts(categoryId: number, brandId: number) {
+  getProducts(categoryId: number, brandId: number): Observable<any> {
     const httpOptions = {
       headers: new HttpHeaders({
         token: sessionStorage.getItem('token') || ''
@@ -23,11 +25,11 @@ export class ProductService {
 
     // console.log('in getProducts')
 
-    return this.http.post(this.url + '/filter', body, httpOptions);
+    return this.http.post<any>(this.url + '/filter', body, httpOptions);
   }
 
 
-  getSearchedProducts(text: string, category = '', brand = '') {
+  getSearchedProducts(text: string, category = '', brand = '', pageNumber: number): Observable<any> {
     const httpOptions = {
       headers: new HttpHeaders({
         Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
@@ -37,17 +39,17 @@ export class ProductService {
       query: text,
       category,
       brand,
-      pageSize: 10,
-      pageNumber: 0,
+      pageSize: 9,
+      pageNumber
 
     };
-    return this.http.post(this.url + '/search', body, httpOptions);
+    return this.http.post<any>(this.url + '/search', body, httpOptions);
 
   }
 
 
 
-  getCategories() {
+  getCategories(): Observable<any[]> {
     const httpOptions = {
       headers: new HttpHeaders({
         Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
@@ -55,16 +57,16 @@ export class ProductService {
     };
 
     // console.log(sessionStorage['token'])
-    return this.http.get(this.url + '/category', httpOptions);
+    return this.http.get<any[]>(this.url + '/category', httpOptions);
   }
 
-  getBrands() {
+  getBrands(): Observable<any[]> {
     const httpOptions = {
       headers: new HttpHeaders({
         Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
       })
     };
 
-    return this.http.get(this.url + '/brand', httpOptions);
+    return this.http.get<any[]>(this.url + '/brand', httpOptions);
   }
 }

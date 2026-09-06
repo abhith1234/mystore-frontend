@@ -6,14 +6,15 @@ import { GalleryComponent } from './gallery/gallery.component';
 import { CartComponent } from './cart/cart.component';
 import { FormsModule } from '@angular/forms';
 import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
-
+import { ScrollingModule } from '@angular/cdk/scrolling';
 @NgModule({
   declarations: [GalleryComponent, CartComponent],
   imports: [
     CommonModule,
     NgbAccordionModule,
     ProductRoutingModule,
-    FormsModule
+    FormsModule,
+    ScrollingModule
   ]
 })
 export class ProductModule { }

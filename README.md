@@ -6,6 +6,8 @@ This project was generated with [Angular CLI](https://github.com/angular/angular
 
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
 
+The development build uses the local API proxy defined in `proxy.conf.json`. Before creating a production build, replace `apiBaseUrl` in `src/environments/environment.prod.ts` with the deployed backend URL, for example `https://api.example.com`, then run `ng build --configuration production`.
+
 ## Code scaffolding
 
 Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.

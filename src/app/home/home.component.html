@@ -9,7 +9,7 @@
 
 <body>
 
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
     <div class="container-fluid">
       <a class="navbar-brand" href="#">Navbar</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
@@ -32,8 +32,7 @@
             <a class="nav-link" routerLink="/home/product/cart" routerLinkActive="active">
               <h4>Cart</h4>
             </a>
-            <span *ngIf="sessionStorage?.cart?.items?.length > 0" class="badge badge-pill badge-danger">{{
-              JSON.parse(sessionStorage?.cart).items?.length }}</span>
+            <span *ngIf="cartItemCount > 0" class="badge badge-pill badge-danger">{{ cartItemCount }}</span>
           </li>
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle dropdown-header" data-bs-toggle="dropdown" role="button"

@@ -123,8 +123,7 @@ export class OrderHistoryComponent implements OnInit {
   }
 
   flattenOrders(orders: any[]): any[] {
-    return orders.flatMap((order) =>
-      order.items.map((item) => ({
+    return orders.reduce((items, order) => items.concat(order.items.map((item) => ({
         id: item.id,
         orderId: order.id,
         transactionId: order.TransactionId,
@@ -135,12 +134,11 @@ export class OrderHistoryComponent implements OnInit {
         title: item.product.title,
         priceAtPurchase: item.priceAtPurchase,
         quantity: item.quantity,
-      }))
-    );
+      }))), []);
   }
 
   onCancelOrder(orderItemId) {
-    this.orderService.cancelOrder(orderItemId).subscribe((response) => {
+    this.orderService.cancelOrderItem(orderItemId).subscribe((response) => {
       this.orderItems = this.orderItems.map(item => {
         if (orderItemId === item.id) {
           return { ...item, status: 'CANCELLED' }; // Update the status to 'Paid'

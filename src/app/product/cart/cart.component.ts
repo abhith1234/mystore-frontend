@@ -2,7 +2,6 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { CartService } from '../cart.service';
-import { error } from 'console';
 import { environment } from 'src/environments/environment';
 import { Subject, Subscription } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
@@ -44,7 +43,7 @@ export class CartComponent implements OnInit, OnDestroy {
         this.service.initialPayment(response.id)
           .subscribe(paymentResponse => {
             this.toastr.success('Order placed successfully');
-            window.location.href = paymentResponse;
+            window.location.href = paymentResponse as string;
           }, paymentError => {
             this.toastr.error('Error initializing payment');
           });
@@ -60,7 +59,7 @@ export class CartComponent implements OnInit, OnDestroy {
   loadAddresses() {
     this.userService.getUserAddresses()
       .subscribe(response => {
-        this.addresses = response;
+        this.addresses = response as any[];
       }, error => {
         this.toastr.error('Error loading addresses');
       });
@@ -71,7 +70,7 @@ export class CartComponent implements OnInit, OnDestroy {
       .subscribe(response => {
 
         this.cartProducts = [];
-        this.totalProducts = response.items?.length;
+        this.totalProducts = response.items?.length || 0;
 
         for (const item of response.items) {
           this.cartProducts.push({ ...item.product, totalPrice: item.product.price * item.quantity, quantity: item.quantity, cartItemId: item.id });

@@ -1,11 +1,28 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { environment } from 'src/environments/environment';
+
+export interface CartResponse {
+  items: Array<{
+    id: number;
+    quantity: number;
+    product: {
+      id: number;
+      price: number;
+      [key: string]: any;
+    };
+  }>;
+}
+
+export interface CheckoutResponse {
+  id: number;
+}
 
 @Injectable({
   providedIn: 'root'
 })
 export class CartService {
-  url = '/api/store/cart/';
+  url = environment.apiBaseUrl + '/api/store/cart/';
   constructor(private http: HttpClient) { }
 
   getCart() {
@@ -14,7 +31,7 @@ export class CartService {
         Authorization: 'Bearer ' + (sessionStorage.getItem('token') || '')
       })
     };
-    return this.http.get(this.url + 'user/' + sessionStorage.userId, httpOptions);
+    return this.http.get<CartResponse>(this.url + 'user/' + sessionStorage.userId, httpOptions);
   }
 
   createOrder(address: string) {
@@ -28,7 +45,7 @@ export class CartService {
       userId: new Number(sessionStorage.userId),
       address
     };
-    return this.http.post('/api/store/orders/checkout', body, httpOptions);
+    return this.http.post<CheckoutResponse>(environment.apiBaseUrl + '/api/store/orders/checkout', body, httpOptions);
   }
 
   addToCart(productId: number, quantity: number) {
@@ -94,6 +111,6 @@ export class CartService {
       orderId,
       callbackUrl: 'http://localhost:4200/home/order/history?session_id={CHECKOUT_SESSION_ID}'
     };
-    return this.http.post('/api/payment/payments', body, httpOptions);
+    return this.http.post(environment.apiBaseUrl + '/api/payment/payments', body, httpOptions) as any;
   }
 }
